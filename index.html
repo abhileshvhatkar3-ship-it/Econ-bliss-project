@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="multiple-scenes ">
+
+<div id="pano"></div>
+
+<div id="sceneList">
+  <ul class="scenes">
+    
+      <a href="javascript:void(0)" class="scene" data-id="0-left-side-view">
+        <li class="text">Left side view</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="1-building-front">
+        <li class="text">Building front</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="2-parking">
+        <li class="text">Parking</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="3-parking-left">
+        <li class="text">Parking left</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="4-stairs">
+        <li class="text">Stairs</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="5-hallway">
+        <li class="text">Hallway</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="6-living-room">
+        <li class="text">Living room</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="7-balcony">
+        <li class="text">Balcony</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="8-passage">
+        <li class="text">Passage</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="9-bedroom">
+        <li class="text">Bedroom</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="10-kitchen">
+        <li class="text">Kitchen</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="11-gallery">
+        <li class="text">Gallery</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="12-lift">
+        <li class="text">Lift</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="13-bathroom">
+        <li class="text">Bathroom</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="14-toilet">
+        <li class="text">Toilet</li>
+      </a>
+    
+  </ul>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="fullscreenToggle">
+  <img class="icon off" src="img/fullscreen.png">
+  <img class="icon on" src="img/windowed.png">
+</a>
+
+<a href="javascript:void(0)" id="sceneListToggle">
+  <img class="icon off" src="img/expand.png">
+  <img class="icon on" src="img/collapse.png">
+</a>
+
+<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+  <img class="icon" src="img/up.png">
+</a>
+<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+  <img class="icon" src="img/down.png">
+</a>
+<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+  <img class="icon" src="img/left.png">
+</a>
+<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+  <img class="icon" src="img/right.png">
+</a>
+<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+  <img class="icon" src="img/plus.png">
+</a>
+<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+  <img class="icon" src="img/minus.png">
+</a>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="data.js"></script>
+<script src="index.js"></script>
+<!-- VR Mode Button -->
+<button id="vrButton" style="
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;">
+  Enter VR
+</button>
+
+<script>
+  const vrButton = document.getElementById('vrButton');
+
+  vrButton.addEventListener('click', () => {
+    if (navigator.xr) {
+      navigator.xr.requestSession('immersive-vr').then(session => {
+        // Simple WebXR immersive session
+        alert("VR mode starting! Insert your phone into the VR box.");
+      }).catch(() => {
+        alert("Your browser or device doesn't support VR mode.");
+      });
+    } else {
+      alert("WebXR not supported on this browser.");
+    }
+  });
+</script>
+<!-- Gyroscope Control -->
+<script>
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', handleOrientation);
+  } else {
+    console.log("DeviceOrientation not supported on this device.");
+  }
+
+  function handleOrientation(event) {
+    const alpha = event.alpha ? THREE.MathUtils.degToRad(event.alpha) : 0;
+    const beta = event.beta ? THREE.MathUtils.degToRad(event.beta) : 0;
+    const gamma = event.gamma ? THREE.MathUtils.degToRad(event.gamma) : 0;
+
+    if (viewer && viewer.view()) {
+      // Convert orientation to yaw and pitch in Marzipano
+      const yaw = -alpha;
+      const pitch = beta - Math.PI / 2;
+      viewer.view().setYaw(yaw);
+      viewer.view().setPitch(pitch);
+    }
+  }
+</script>
+<button id="startGyro" style="
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;">
+  Enable Gyro
+</button>
+
+<script>
+  document.getElementById('startGyro').addEventListener('click', function() {
+    if (DeviceOrientationEvent.requestPermission) {
+      DeviceOrientationEvent.requestPermission().then(response => {
+        if (response === 'granted') {
+          alert('Gyroscope enabled!');
+        } else {
+          alert('Permission denied.');
+        }
+      });
+    } else {
+      alert('Gyroscope enabled automatically!');
+    }
+  });
+</script>
+<!-- Fullscreen Button -->
+<button id="fullscreenButton" style="
+  position: absolute;
+  bottom: 120px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;">
+  Fullscreen
+</button>
+<script>
+  const fullscreenButton = document.getElementById('fullscreenButton');
+
+  fullscreenButton.addEventListener('click', () => {
+    const elem = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.mozRequestFullScreen) { // Firefox
+        elem.mozRequestFullScreen();
+      } else if (elem.webkitRequestFullscreen) { // Chrome, Safari, Opera
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { // IE/Edge
+        elem.msRequestFullscreen();
+      }
+      fullscreenButton.textContent = "Exit Fullscreen";
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+      fullscreenButton.textContent = "Fullscreen";
+    }
+  });
+</script>
+
+</body>
+</html>
